@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Course</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ccc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 700px;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #089da1;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .form-group:hover {
+            background-color: #f0f8ff;
+            border-radius: 5px;
+        }
+
+        .form-group label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #333;
+            width: 100%;
+            transition: color 0.3s;
+        }
+
+        .form-group label:hover i {
+            color: #089da1;
+        }
+
+        .form-group label i {
+            font-size: 20px;
+            margin-right: 10px;
+            color: #089da1;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="file"] {
+            width: calc(100% - 40px);
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="file"]:focus {
+            border-color: #089da1;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+            outline: none;
+        }
+
+        .form-group input[type="file"] {
+            padding: 0;
+        }
+
+        button[type="submit"] {
+            background-color: #089da1;
+            color: #fff;
+            /* Ensure the text color is white */
+            border: none;
+            border-radius: 5px;
+            padding: 8px 16px;
+            /* Smaller padding */
+            font-size: 14px;
+            /* Smaller font size */
+            cursor: pointer;
+            width: auto;
+            /* Let the button width adjust to its content */
+            box-sizing: border-box;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: lightblue;
+            transform: translateY(-2px);
+        }
+
+        button[type="submit"]:active {
+            background-color: #004085;
+            transform: translateY(0);
+        }
+
+        .form-group.submit-button-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+            /* Add space above the button */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Update Course</h2>
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-success">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        <form method="post" enctype="multipart/form-data" action="{% url 'edit_course' course.id %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="title">
+                    <i class="fas fa-book"></i>
+                    Course Title:
+                </label>
+                <input type="text" id="title" name="title" value="{{ course.title }}" required>
+            </div>
+            <div class="form-group">
+                <label for="image">
+                    <i class="fas fa-image"></i>
+                    Course Image:
+                </label>
+                <input type="file" id="image" name="image">
+            </div>
+            <div class="form-group submit-button-wrapper">
+                <button type="submit">Submit</button>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>

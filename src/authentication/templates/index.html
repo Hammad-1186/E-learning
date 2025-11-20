@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Learning Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"
+        integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+    <style>
+      * {
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+section {
+    width: auto;
+    height: 100vh;
+    scroll-behavior: smooth;
+}
+
+section nav {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Adjusted to spread items across the width */
+    padding: 10px 20px;
+    box-shadow: 0 0 10px #089da1;
+    background-color: lightblue;
+    position: fixed; /* Keeps the navbar at the top while scrolling */
+    top: 0;
+    z-index: 1000; /* Ensures the navbar stays above other content */
+}
+
+section nav .logo {
+    display: flex;
+    align-items: center;
+}
+
+section nav .logo img {
+    width: 100px;
+    cursor: pointer;
+}
+
+section nav ul {
+    display: flex; /* Aligns the list items in a row */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+section nav li {
+    margin-left: 20px; /* Adds spacing between the nav items */
+}
+
+section nav li a {
+    text-decoration: none;
+    color: black;
+    padding: 10px 15px; /* Adds padding for clickable area */
+    transition: color 0.3s ease; /* Adds a smooth transition on hover */
+}
+
+section nav li a:hover {
+    color: white;
+}
+
+section .main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Adjusted to spread items */
+    padding-top: 100px; /* Adds space for fixed navbar */
+    position: relative;
+}
+
+section .main h1 {
+    font-size: 55px;
+    margin: 0 20px;
+}
+
+section .main h1 span {
+    color: #089da1;
+}
+
+section .main p {
+    width: 550px;
+    text-align: justify;
+    line-height: 22px;
+    margin: 20px;
+}
+
+section .main .main_tag .main_btn {
+    background: #089da1;
+    padding: 10px 20px;
+    border-radius: 50px;
+    color: #fff;
+    text-decoration: none;
+    display: inline-block;
+    margin: 20px;
+}
+
+section .main .main_img img {
+    width: 500px;
+    height: 400px;
+    margin: 20px;
+}
+
+        /* Services */
+        .services {
+            width: 100%;
+            height: auto;
+            margin: 35px;
+        }
+
+        .services .services_box {
+            width: 95%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .services .services_box .services_card {
+            text-align: center;
+            width: 310px;
+            box-shadow: 0 0 10px #089da1;
+            padding: 15px 10px;
+        }
+
+        .services .services_box .services_card i {
+            color: #089da1;
+            font-size: 45px;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .services .services_box .services_card h3 {
+            margin-bottom: 10px;
+        }
+
+        /* About */
+        .about {
+            width: 100%;
+            display: flex;
+            align-items: center;
+        }
+
+        .about .about_image img {
+            width: 500px;
+            padding: 20px;
+        }
+
+        .about .about_tag h1 {
+            text-align: center;
+            font-size: 50px;
+            position: relative;
+            bottom: 30px;
+        }
+
+        .about .about_tag p {
+            line-height: 25px;
+            width: 700px;
+            text-align: justify;
+            padding-left: 20px;
+        }
+
+        .about .about_tag .about_btn {
+            padding: 10px 20px;
+            background: #089da1;
+            color: #fff;
+            text-decoration: none;
+            position: relative;
+            border-radius: 50px;
+            left: 300px;
+            top: 50px;
+        }
+
+        /* Books */
+        /* Featured Courses */
+        .featured_courses {
+    width: 100%;
+    padding: 30px 0;
+}
+
+.featured_courses h1 {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+    font-size: 45px;
+}
+
+.featured_courses .featured_course_box {
+    display: flex; /* Change grid to flex for dynamic width */
+    gap: 20px;
+    overflow-x: auto; /* Enable horizontal scrolling */
+    overflow-y: hidden; /* Prevent vertical scrolling */
+    padding: 10px;
+    scroll-behavior: smooth; /* Smooth scrolling effect */
+}
+
+.featured_courses .featured_course_box::-webkit-scrollbar {
+    height: 8px; /* Adjust scrollbar height */
+}
+
+.featured_courses .featured_course_box::-webkit-scrollbar-thumb {
+    background: #089da1; /* Scrollbar color */
+    border-radius: 4px; /* Rounded scrollbar */
+}
+
+.featured_courses .featured_course_card {
+    flex: 0 0 250px; /* Ensure each card has a fixed width */
+    height: 430px;
+    text-align: center;
+    padding: 5px;
+    border: 2px solid #919191;
+    margin: auto 0;
+}
+
+.featured_courses .featured_course_card:hover {
+    box-shadow: 0 0 5px #089da1;
+    color: #089da1;
+}
+
+.featured_courses .featured_course_img img {
+    width: 150px;
+    height: 200px;
+    transition: 0.3s;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 1);
+}
+
+.featured_courses .featured_course_card:hover .featured_course_img img {
+    transform: scale(1.1);
+}
+
+.featured_courses .featured_course_tag h2 {
+    margin: 12px;
+}
+
+.featured_courses .featured_course_tag .writer {
+    color: #919191;
+}
+
+.featured_courses .featured_course_tag .categories {
+    color: #089da1;
+    margin-top: 8px;
+}
+
+
+
+        /* Teachers */
+        .teachers {
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.teachers h1 {
+    font-size: 50px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.teachers .teachers_box {
+    display: flex; /* Change grid to flex for dynamic scrolling */
+    gap: 15px; /* Space between teacher cards */
+    overflow-x: auto; /* Enables horizontal scrolling */
+    overflow-y: hidden; /* Prevents vertical scrolling */
+    padding: 10px;
+    scroll-behavior: smooth; /* Smooth scrolling effect */
+}
+
+.teachers .teachers_box::-webkit-scrollbar {
+    height: 8px; /* Adjust scrollbar height */
+}
+
+.teachers .teachers_box::-webkit-scrollbar-thumb {
+    background: #089da1; /* Scrollbar color */
+    border-radius: 4px; /* Rounded scrollbar */
+}
+
+.teachers .teacher_card {
+    flex: 0 0 250px; /* Ensure each card has a fixed width */
+    height: 340px;
+    text-align: center;
+    padding: 5px;
+    border: 2px solid #919191;
+    margin: auto 0;
+}
+
+.teachers .teacher_card:hover {
+    box-shadow: 0 0 5px #089da1;
+    color: #089da1;
+}
+
+.teachers .teacher_image {
+    width: 160px;
+    height: 220px;
+    margin: 0 auto;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 1);
+}
+
+.teachers .teacher_image img {
+    width: 100%;
+    height: 100%;
+    transition: 0.3s;
+}
+
+.teachers .teacher_card:hover .teacher_image img {
+    transform: scale(1.1);
+}
+
+.teachers .teacher_tag p {
+    font-family: 'Queen of Camelot', sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+.teachers .teacher_tag .teacher_icon {
+    color: #089da1;
+    margin-bottom: 18px;
+}
+
+.teachers .teacher_tag .teacher_btn {
+    padding: 8px 20px;
+    border: 2px solid #089da1;
+    text-decoration: none;
+    color: #089da1;
+}
+
+
+        /* Contact */
+        .contact {
+            width: 100%;
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            margin: 30px 0;
+        }
+
+        .contact h1 {
+            text-align: center;
+            font-size: 50px;
+            padding-top: 25px;
+        }
+
+        .contact .contact_box {
+            width: 80%;
+            margin: 50px auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            box-shadow: 0 0 10px #089da1;
+            padding: 50px;
+        }
+
+        .contact .contact_box .c_card {
+            padding: 0 25px;
+            text-align: center;
+        }
+
+        .contact .contact_box .c_card i {
+            font-size: 45px;
+            color: #089da1;
+            cursor: pointer;
+            margin-bottom: 25px;
+        }
+
+        .contact .contact_box .c_card h3 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .contact .contact_box .c_card p {
+            font-size: 18px;
+            font-weight: bold;
+            color: #919191;
+        }
+
+        /* Footer */
+        footer {
+
+            background: lightblue;
+        }
+
+        footer .footer_main {
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        footer .footer_main .tag {
+            margin: 10px 0;
+        }
+
+        footer .footer_main .tag img {
+            width: 100px;
+            margin-bottom: 10px;
+        }
+
+        footer .footer_main .tag p {
+            width: 250px;
+            line-height: 22px;
+            text-align: justify;
+        }
+
+        footer .footer_main .tag h1 {
+            font-size: 25px;
+            margin: 25px 0;
+            color: #000;
+        }
+
+        footer .footer_main .tag a {
+            display: block;
+            color: black;
+            text-decoration: none;
+            margin: 10px 0;
+        }
+
+        footer .footer_main .tag i {
+            margin-right: 10px;
+        }
+
+        footer .footer_main .tag .social_link i {
+            margin: 0 5px;
+        }
+
+
+
+        footer .end {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            color: #000;
+        }
+
+
+
+        footer .end span {
+            color: #089da1;
+            margin-left: 10px;
+        }
+
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Style for the dropdown menu */
+        /* Style for the dropdown container */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Style for the dropdown menu */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            background-color: lightblue;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+            border-radius: 4px;
+            padding: 10px 0;
+        }
+
+        /* Style for the links in the dropdown menu */
+        .dropdown-menu li {
+            list-style: none;
+            padding: 5px 15px;
+            margin: 0;
+        }
+
+        /* Style for links in the dropdown menu */
+        .dropdown-menu li a {
+            text-decoration: none;
+            color: black;
+            display: block;
+            padding: 8px 10px;
+            font-size: 14px;
+            border-radius: 4px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Show the dropdown menu on hover */
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        /* Style for dropdown items on hover */
+        .dropdown-menu li a:hover {
+            color: black;
+            color: white;
+        }
+
+        /* Special style for "Login as User" to display in two lines */
+        .dropdown-menu li.user-login {
+            white-space: normal;
+            /* Allow text to wrap */
+        }
+
+        /* Reduce space between menu items */
+        .dropdown-menu li+li {
+            border-top: 1px solid #e0e0e0;
+            /* Adds a dividing line between items */
+        }
+
+        /* Optional: Add a little more spacing for better readability */
+        .dropdown-menu li a {
+            padding: 10px 15px;
+            font-weight: 500;
+        }
+
+        .profile-container {
+            top: 10px;
+            right: 10px;
+            /* Adjusts the position of the profile image */
+        }
+
+        .profile-image {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .profile-modal {
+            display: none;
+            /* Hidden by default */
+            position: absolute;
+            top: 50px;
+            /* Positioning just below the profile image */
+            right: 0;
+            background-color: #f8f9fa;
+            /* Background color of modal */
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 200px;
+            /* Set a fixed width */
+            padding: 10px;
+            z-index: 1000;
+            /* Ensure it appears above other content */
+        }
+
+        .profile-modal .username {
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .profile-tooltip {
+    display: none;
+    position: absolute;
+    top: 79%; /* Position tooltip above the image */
+    left: 95%;
+    transform: translateX(-50%);
+    background: #333;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 14px;
+    white-space: nowrap;
+    z-index: 10;
+}
+
+/* Show Tooltip on Hover */
+.profile-image-wrapper:hover .profile-tooltip {
+    display: block;
+}
+
+        .profile-modal a {
+            display: block;
+            color: #089da1;
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: color 0.3s ease;
+        }
+
+        .profile-modal a:hover {
+            color: #089da1;
+        }
+
+        .profile-modal form {
+            margin: 0;
+        }
+
+        .profile-modal button {
+            background: none;
+            border: none;
+            color: #089da1;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .profile-modal button:hover {
+            color: lightblue;
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Style for the dropdown menu */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            background-color: lightblue;
+            min-width: 200px;
+            box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+            border-radius: 4px;
+            padding: 10px 0;
+        }
+
+        /* Style for the links in the dropdown menu */
+        .dropdown-menu li {
+            list-style: none;
+            padding: 5px 15px;
+            margin: 0;
+        }
+
+        /* Style for links in the dropdown menu */
+        .dropdown-menu li a {
+            text-decoration: none;
+            color: black;
+            display: block;
+            padding: 8px 10px;
+            font-size: 14px;
+            border-radius: 4px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Show the dropdown menu on hover */
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        /* Style for dropdown items on hover */
+        .dropdown-menu li a:hover {
+            color: black;
+            color: white;
+        }
+
+        /* Special style for "Login as User" to display in two lines */
+        .dropdown-menu li.user-login {
+            white-space: normal;
+            /* Allow text to wrap */
+        }
+
+        /* Reduce space between menu items */
+        .dropdown-menu li+li {
+            border-top: 1px solid #e0e0e0;
+            /* Adds a dividing line between items */
+        }
+
+        /* Optional: Add a little more spacing for better readability */
+        .dropdown-menu li a {
+            padding: 10px 15px;
+            font-weight: 500;
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+    <section>
+        <header>
+            <nav>
+                <ul>
+                    <li class="home"><a href="{% url 'index' %}">Home</a></li>
+                    <li class="login dropdown">
+                        <a href="#">Teachers</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="{% url 'add_teacher' %}">Add Teachers</a></li>
+                            <li><a href="{% url 'Userteacher_list' %}">View All Teachers</a></li>
+                            <li><a href="{% url 'user_submitted_teachers' %}">View My Profiles</a></li>
+                        </ul>
+                    </li>
+                    <li class="login dropdown">
+                        <a href="#">Courses</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="{% url 'create_course' %}">Add Courses</a></li>
+                            <li><a href="{% url 'Usercourse_list' %}">View All Courses</a></li>
+                            <li><a href="{% url 'user_submitted_courses' %}">View My Courses</a></li>
+                        </ul>
+                    </li>
+
+                </ul>
+                {% load static %}
+
+                <div class="profile-container">
+                    <div class="profile-image-wrapper" onclick="toggleModal()">
+                        <img src="{% if user.userprofile.profile_image %}{{ user.userprofile.profile_image.url }}{% else %}{% static 'images/default.png' %}{% endif %}"
+                             alt="Profile Image" class="profile-image">
+                        <div class="profile-tooltip">{{ user.username }}</div>
+                    </div>
+                    <div id="profileModal" class="profile-modal">
+                        <a href="{% url 'edit_profile' %}">Manage Profile</a>
+                        <a href="{% url 'change_password' %}">Change Password</a>
+                        <a href="{% url 'password_reset' %}">Reset Password</a>
+                        <form action="{% url 'admin_logout' %}" method="post" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit"
+                                style="background: none; border: none; color: #089da1; cursor: pointer;">Logout</button>
+                        </form>
+                    </div>
+                </div>
+                
+
+            </nav>
+        </header>
+
+        <div class="main">
+
+            <div class="main_tag">
+                <h1>WELCOME TO<br><span>OUR E-LEARNING PLATFORM</span></h1>
+
+                <p>
+                    Welcome to our e-learning platform! We offer a wide range of courses across various fields to help
+                    you gain new skills and advance your knowledge. Whether you're a student looking to excel
+                    academically, a professional seeking career advancement, or someone eager to learn something new, we
+                    have something for everyone. Join us today and start your learning journey!
+                </p>
+                <a href="#" class="main_btn">Explore Courses</a>
+
+            </div>
+
+            <div class="main_img">
+                <img src="https://png.pngtree.com/png-clipart/20210711/original/pngtree-e-learning-logo-editable-psd-png-image_6525350.jpg"
+                    alt="E-Learning Image">
+            </div>
+
+        </div>
+
+    </section>
+    <br><br><br><br>
+
+    <!--Services-->
+
+    <div class="services">
+
+        <div class="services_box">
+
+            <div class="services_card">
+                <i class="fa-solid fa-chalkboard-teacher"></i>
+                <h3>Expert Teachers</h3>
+                <p>
+                    Learn from industry experts who are passionate about teaching.
+                </p>
+            </div>
+
+            <div class="services_card">
+                <i class="fa-solid fa-laptop-code"></i>
+                <h3>Interactive Courses</h3>
+                <p>
+                    Engage with interactive content designed to enhance your learning.
+                </p>
+            </div>
+
+            <div class="services_card">
+                <i class="fa-solid fa-certificate"></i>
+                <h3>Certified Programs</h3>
+                <p>
+                    Earn certificates that are recognized by employers worldwide.
+                </p>
+            </div>
+
+            <div class="services_card">
+                <i class="fa-solid fa-users"></i>
+                <h3>Community Support</h3>
+                <p>
+                    Connect with peers and mentors to get help and feedback.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!--About-->
+
+    <div class="about">
+
+        <div class="about_image">
+            <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcRVqqDAIma3b3Wn2FpK2Lprlw-tLLs4j3ZJh2udsZspPjYfFvN0"
+                alt="About Us">
+        </div>
+        <div class="about_tag" id="About">
+            <h1>About Us</h1>
+            <p>
+                Our e-learning platform is dedicated to providing high-quality education to students and professionals
+                worldwide. With a wide range of courses and expert instructors, we strive to make learning accessible
+                and engaging for everyone. Join our community today and take the next step in your educational journey!
+            </p>
+            <a href="#" class="about_btn">Learn More</a>
+        </div>
+
+    </div>
+
+    <!--Courses-->
+
+    <div class="featured_courses" id="Courses">
+
+        <h1>Featured Courses</h1>
+
+        <div class="featured_course_box">
+
+            <div class="featured_course_card">
+
+                <div class="featured_course_img">
+                    <img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1546227910i/43413242.jpg"
+                        alt="Course 1">
+                </div>
+
+                <div class="featured_course_tag">
+                    <h2>Introduction to Python</h2>
+                    <p class="instructor">John Doe</p>
+
+                </div>
+
+            </div>
+
+            <div class="featured_course_card">
+
+                <div class="featured_course_img">
+                    <img src="https://m.media-amazon.com/images/I/81NnXHIaXGL._AC_UF894,1000_QL80_.jpg" alt="Course 2">
+                </div>
+
+                <div class="featured_course_tag">
+                    <h2>Digital Marketing Basics</h2>
+                    <p class="instructor">Jane Smith</p>
+
+                </div>
+
+            </div>
+
+            <div class="featured_course_card">
+
+                <div class="featured_course_img">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqt3ODkSC2UNEgKr2NgrpDZWglW_E3bLYpXw&s"
+                        alt="Course 3">
+                </div>
+
+                <div class="featured_course_tag">
+                    <h2>Web Development Bootcamp</h2>
+                    <p class="instructor">Mike Johnson</p>
+
+                </div>
+
+            </div>
+
+            <div class="featured_course_card">
+
+                <div class="featured_course_img">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRDT24zuZg7z3g4a9hVu5LRhrLVhv8tQSn3vA&s"
+                        alt="Course 4">
+                </div>
+
+                <div class="featured_course_tag">
+                    <h2>Graphic Design Essentials</h2>
+                    <p class="instructor">Emily Davis</p>
+
+                </div>
+
+            </div>
+            <div class="featured_course_card">
+
+                <div class="featured_course_img">
+                    <img src="https://docs.flutter.dev/assets/images/docs/cover/flutter_libraries_we_love.png"
+                        alt="Course 1">
+                </div>
+
+                <div class="featured_course_tag">
+                    <h2>Flutter App Development</h2>
+                    <p class="instructor">Taimur Sajjad</p>
+
+                </div>
+
+            </div>
+            <div class="featured_course_card">
+
+                <div class="featured_course_img">
+                    <img src="https://media.springernature.com/full/springer-static/cover-hires/book/978-1-4842-3039-8"
+                        alt="Course 4">
+                </div>
+
+                <div class="featured_course_tag">
+                    <h2>Node Js Web Development</h2>
+                    <p class="instructor">Amjad Usman</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!--Teachers-->
+
+    <div class="teachers" id="Teachers">
+        <h1>Our Teachers</h1>
+        <div class="teachers_box">
+            <div class="teacher_card">
+                <div class="teacher_image">
+                    <img src="https://marketplace.canva.com/EAF21qlw744/1/0/1600w/canva-blue-modern-facebook-profile-picture-mtu4sNVuKIU.jpg"
+                        alt="Teacher 1">
+                </div>
+                <div class="teacher_tag">
+                    <h2>John Doe</h2>
+                    <p class="specialization">Python Programming</p>
+                </div>
+            </div>
+            <div class="teacher_card">
+                <div class="teacher_image">
+                    <img src="https://marketplace.canva.com/EAFbETaQ81o/1/0/1600w/canva-blue-modern-linkedin-profile-picture-6vIo4A6wEqg.jpg"
+                        alt="Teacher 2">
+                </div>
+                <div class="teacher_tag">
+                    <h2>Jane Smith</h2>
+                    <p class="specialization">Digital Marketing</p>
+                </div>
+            </div>
+            <div class="teacher_card">
+                <div class="teacher_image">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVmYnygMPbpi_5w55hsouHRtA7D8LV2y6Rgg2ZAFzaJXHpsmp9mAFbJYr1sgacAw65Sss&usqp=CAU"
+                        alt="Teacher 3">
+                </div>
+                <div class="teacher_tag">
+                    <h2>Mike Johnson</h2>
+                    <p class="specialization">Web Development</p>
+                </div>
+            </div>
+            <div class="teacher_card">
+                <div class="teacher_image">
+                    <img src="https://media.istockphoto.com/id/1497142422/photo/close-up-photo-portrait-of-young-successful-entrepreneur-businessman-investor-wearing-glasses.webp?b=1&s=612x612&w=0&k=20&c=dJPY0jBIe4JGgzN9ijZMrBRnvpx02_YZfc3T7hB-K9Q="
+                        alt="Teacher 4">
+                </div>
+                <div class="teacher_tag">
+                    <h2>Emily Davis</h2>
+                    <p class="specialization">Graphic Design</p>
+                </div>
+            </div>
+            <div class="teacher_card">
+                <div class="teacher_image">
+                    <img src="https://media.istockphoto.com/id/1497142422/photo/close-up-photo-portrait-of-young-successful-entrepreneur-businessman-investor-wearing-glasses.webp?b=1&s=612x612&w=0&k=20&c=dJPY0jBIe4JGgzN9ijZMrBRnvpx02_YZfc3T7hB-K9Q="
+                        alt="Teacher 4">
+                </div>
+                <div class="teacher_tag">
+                    <h2>Taimur Sajjad</h2>
+                    <p class="specialization">Flutter App</p>
+                </div>
+            </div>
+            <div class="teacher_card">
+                <div class="teacher_image">
+                    <img src="https://media.istockphoto.com/id/1497142422/photo/close-up-photo-portrait-of-young-successful-entrepreneur-businessman-investor-wearing-glasses.webp?b=1&s=612x612&w=0&k=20&c=dJPY0jBIe4JGgzN9ijZMrBRnvpx02_YZfc3T7hB-K9Q="
+                        alt="Teacher 4">
+                </div>
+                <div class="teacher_tag">
+                    <h2>Amjad Usman</h2>
+                    <p class="specialization">Web Development</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!--Footer-->
+
+    <h1>Contact Us</h1>
+
+    <footer>
+
+        <div class="footer_main" id="Contact">
+
+            <div class="tag">
+                <p>
+                    Provide learners with practical tips and strategies for navigating e-learning platforms effectively.
+                    Discuss how to search for specific courses, explore different subject areas, utilize filters and
+                    categories, read course descriptions and reviews.</p>
+
+            </div>
+
+            <div class="tag">
+                <h1>Quick Link</h1>
+                <a href="#">Home</a>
+                <a href="#">About</a>
+                <a href="#">Courses</a>
+                <a href="#">Teachers</a>
+                <a href="#">Students</a>
+                <a href="#">Contact Us</a>
+
+            </div>
+
+            <div class="tag">
+                <h1>Contact Info</h1>
+                <a href="#"><i class="fa-solid fa-phone"></i>+94 12 345 6789</a>
+                <a href="#"><i class="fa-solid fa-phone"></i>+94 32 444 699</a>
+                <a href="#"><i class="fa-solid fa-envelope"></i>e-learning123@gmail.com</a>
+
+            </div>
+
+            <div class="tag">
+                <h1>Follow Us</h1>
+                <div class="social_link">
+                    <i class="fa-brands fa-facebook-f"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-twitter"></i>
+                    <i class="fa-brands fa-linkedin-in"></i>
+                </div>
+
+            </div>
+
+
+
+        </div>
+
+        <p class="end">© 2024 E-Learning Platform.<span> All rights reserved.</span></p>
+
+    </footer>
+    <script>function toggleModal() {
+            var modal = document.getElementById("profileModal");
+            if (modal.style.display === "none" || modal.style.display === "") {
+                modal.style.display = "block";
+            } else {
+                modal.style.display = "none";
+            }
+        }
+
+        // Close the modal if the user clicks outside of it
+        window.onclick = function (event) {
+            var modal = document.getElementById("profileModal");
+            if (event.target.closest('.profile-container') == null) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+
+</html>

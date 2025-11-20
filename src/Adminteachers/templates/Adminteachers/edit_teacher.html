@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Teacher</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ccc;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 700px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        h1::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #089da1;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .form-group:hover {
+            background-color: #f0f8ff;
+            border-radius: 5px;
+        }
+
+        .form-group label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #333;
+            width: 100%;
+            transition: color 0.3s;
+        }
+
+        .form-group label:hover i {
+            color: #089da1;
+        }
+
+        .form-group label i {
+            font-size: 20px;
+            margin-right: 10px;
+            color: #089da1;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="file"] {
+            width: calc(100% - 40px);
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group input[type="file"]:focus {
+            border-color: #089da1;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+            outline: none;
+        }
+
+        .form-group input[type="file"] {
+            padding: 0;
+        }
+
+        .form-group button,
+        .form-group input[type="submit"] {
+            background-color: #089da1;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            padding: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            box-sizing: border-box;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .form-group button:hover,
+        .form-group input[type="submit"]:hover {
+            background-color: lightblue;
+            transform: translateY(-2px);
+        }
+
+        .form-group button:active,
+        .form-group input[type="submit"]:active {
+            background-color: lightblue;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <!-- Navigation Menu -->
+    </header>
+
+    <div class="container">
+        <h1>Edit Teacher</h1>
+
+        <form method="post" enctype="multipart/form-data" action="{% url 'edit_teacher' teacher.id %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="name">
+                    <i class="fas fa-user"></i>
+                    Name:
+                </label>
+                <input type="text" id="name" name="name" value="{{ teacher.name }}" required>
+            </div>
+            <div class="form-group">
+                <label for="specialization">
+                    <i class="fas fa-cogs"></i>
+                    Specialization:
+                </label>
+                <input type="text" id="specialization" name="specialization" value="{{ teacher.specialization }}"
+                    required>
+            </div>
+            <div class="form-group">
+                <label for="qualification">
+                    <i class="fas fa-graduation-cap"></i>
+                    Qualification:
+                </label>
+                <input type="text" id="qualification" name="qualification" value="{{ teacher.qualification }}" required>
+            </div>
+
+            <!-- Conditionally display social media fields -->
+            {% if teacher.facebook_link %}
+            <div class="form-group">
+                <label for="facebook_name">
+                    <i class="fab fa-facebook"></i>
+                    Facebook Page Name:
+                </label>
+                <input type="text" id="facebook_name" name="facebook_name" value="{{ teacher.facebook_name }}">
+            </div>
+            <div class="form-group">
+                <label for="facebook_link">
+                    <i class="fab fa-facebook"></i>
+                    Facebook Link:
+                </label>
+                <input type="text" id="facebook_link" name="facebook_link" value="{{ teacher.facebook_link }}">
+            </div>
+            {% endif %}
+
+            {% if teacher.twitter_link %}
+            <div class="form-group">
+                <label for="twitter_name">
+                    <i class="fab fa-twitter"></i>
+                    Twitter Page Name:
+                </label>
+                <input type="text" id="twitter_name" name="twitter_name" value="{{ teacher.twitter_name }}">
+            </div>
+            <div class="form-group">
+                <label for="twitter_link">
+                    <i class="fab fa-twitter"></i>
+                    Twitter Link:
+                </label>
+                <input type="text" id="twitter_link" name="twitter_link" value="{{ teacher.twitter_link }}">
+            </div>
+            {% endif %}
+
+            {% if teacher.linkedin_link %}
+            <div class="form-group">
+                <label for="linkedin_name">
+                    <i class="fab fa-linkedin"></i>
+                    LinkedIn Community Name:
+                </label>
+                <input type="text" id="linkedin_community" name="linkedin_community"
+                    value="{{ teacher.linkedin_community }}">
+            </div>
+            <div class="form-group">
+                <label for="linkedin_link">
+                    <i class="fab fa-linkedin"></i>
+                    LinkedIn Link:
+                </label>
+                <input type="text" id="linkedin_link" name="linkedin_link" value="{{ teacher.linkedin_link }}">
+            </div>
+            {% endif %}
+
+            {% if teacher.instagram_link %}
+            <div class="form-group">
+                <label for="instagram_name">
+                    <i class="fab fa-instagram"></i>
+                    Instagram Page Name:
+                </label>
+                <input type="text" id="instagram_name" name="instagram_name" value="{{ teacher.instagram_name }}">
+            </div>
+            <div class="form-group">
+                <label for="instagram_link">
+                    <i class="fab fa-instagram"></i>
+                    Instagram Link:
+                </label>
+                <input type="text" id="instagram_link" name="instagram_link" value="{{ teacher.instagram_link }}">
+            </div>
+            {% endif %}
+
+            {% if teacher.youtube_link %}
+            <div class="form-group">
+                <label for="youtube_name">
+                    <i class="fab fa-youtube"></i>
+                    YouTube Channel Name:
+                </label>
+                <input type="text" id="youtube_name" name="youtube_name" value="{{ teacher.youtube_channel_name }}">
+            </div>
+            <div class="form-group">
+                <label for="youtube_link">
+                    <i class="fab fa-youtube"></i>
+                    YouTube Link:
+                </label>
+                <input type="text" id="youtube_link" name="youtube_link" value="{{ teacher.youtube_link }}">
+            </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label for="image">
+                    <i class="fas fa-image"></i>
+                    Image:
+                </label>
+                <input type="file" id="image" name="image">
+            </div>
+
+            <div class="form-group submit-button-wrapper">
+                <button type="submit">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</body>
+
+</html>

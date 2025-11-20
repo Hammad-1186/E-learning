@@ -1,0 +1,384 @@
+<!-- {% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Registered Users</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background-color: #f2f2f2;
+            padding: 10px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+        }
+
+        nav {
+            width: 100%;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            box-shadow: 0 0 10px #089da1;
+            background-color: lightblue;
+        }
+
+        nav .logo img {
+            width: 100px;
+            cursor: pointer;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav li {
+            display: block;
+            padding: 10px 20px;
+            float: left;
+        }
+
+        nav li a {
+            text-decoration: none;
+            color: black;
+        }
+
+        nav li a:hover {
+            color: white;
+        }
+
+        .login,
+        .signup {
+            float: right;
+        }
+
+        h1 {
+            margin-top: 70px;
+            text-align: center;
+            box-shadow: 0 0 10px #089da1;
+            margin-bottom: 20px;
+            color: #089da1;
+        }
+
+        .arrivals {
+            margin-bottom: 30px;
+        }
+
+        .arrivals .arrivals_box {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .arrivals .arrivals_box .arrivals_card {
+            width: 250px;
+            padding: 15px;
+            border: 2px solid #919191;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 0 5px #089da1;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .arrivals .arrivals_box .arrivals_card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 10px #089da1;
+        }
+
+        .arrivals_image {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        .arrivals_image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .arrivals_tag p {
+            margin: 8px 0;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .social-links {
+            margin-top: 10px;
+        }
+
+        .social-links a {
+            margin: 0 5px;
+            text-decoration: none;
+            font-size: 20px;
+            color: #089da1;
+        }
+
+        .social-links a:hover {
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="{% static 'images/logo.png' %}" alt="Logo">
+            </div>
+            <ul>
+                <li class="home"><a href="{% url 'admin_index' %}">Home</a></li>
+                <li><a href="{% url 'user_list' %}">All Users</a></li>
+                <li class="courses"><a href="{% url 'course_list' %}">Courses</a></li>
+                <li class="tutors"><a href="{% url 'teacher_list' %}">Teachers</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <h1>All Registered Users</h1>
+    <div class="arrivals">
+        <div class="arrivals_box">
+            {% for user in users %}
+            {% for profile in profiles %}
+                {% if profile.user.id == user.id %}
+                    <div class="arrivals_card">
+                        <div class="arrivals_image">
+                            <img src="{{ profile.profile_image.url }}" alt="Profile Image">
+                        </div>
+                        <div class="arrivals_tag">
+                            <p>User Type: {{ profile.user_type|title }}</p>
+                            <p>Username: {{ user.username }}</p>
+                            <p>{{ user.email }}</p>
+        
+                            {% if profile.user_type == 'student' %}
+                                <p>Registered Courses: {{ profile.registered_courses.all|join:", " }}</p>
+        
+                            {% elif profile.user_type == 'teacher' %}
+                                <p>Specialization: {{ user.teachers.specialization }}</p>
+                                <p>Courses Submitted: 
+                                    {% for course in user.teachers.course_set.all %}
+                                        {{ course.title }}{% if not forloop.last %}, {% endif %}
+                                    {% endfor %}
+                                </p>
+                                
+                                <div class="social-links">
+                                    {% if user.teachers.facebook_link %}
+                                        <a href="{{ user.teachers.facebook_link }}"><i class="fa fa-facebook"></i></a>
+                                    {% endif %}
+                                    {% if user.teachers.instagram_link %}
+                                        <a href="{{ user.teachers.instagram_link }}"><i class="fa fa-instagram"></i></a>
+                                    {% endif %}
+                                    {% if user.teachers.youtube_link %}
+                                        <a href="{{ user.teachers.youtube_link }}"><i class="fa fa-youtube"></i></a>
+                                    {% endif %}
+                                    {% if user.teachers.linkedin_link %}
+                                        <a href="{{ user.teachers.linkedin_link }}"><i class="fa fa-linkedin"></i></a>
+                                    {% endif %}
+                                    {% if user.teachers.twitter_link %}
+                                        <a href="{{ user.teachers.twitter_link }}"><i class="fa fa-twitter"></i></a>
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% endfor %}
+        </div>
+    </div>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Registered Students</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #f2f2f2;
+            padding: 10px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+        }
+
+        nav {
+            width: 100%;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            box-shadow: 0 0 10px #089da1;
+            background-color: lightblue;
+        }
+
+        nav .logo img {
+            width: 100px;
+            cursor: pointer;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+        }
+
+        nav li {
+            display: block;
+            padding: 10px 20px;
+        }
+
+        nav li a {
+            text-decoration: none;
+            color: black;
+        }
+
+        nav li a:hover {
+            color: white;
+        }
+
+        .login,
+        .signup {
+            margin-left: auto;
+        }
+
+        h1 {
+            margin-top: 70px;
+            text-align: center;
+            box-shadow: 0 0 10px #089da1;
+            margin-bottom: 20px;
+            color: #089da1;
+        }
+
+        .arrivals {
+            margin: 20px auto;
+            padding: 20px;
+            max-width: 1200px; /* Adjust as needed */
+        }
+
+        .arrivals .arrivals_box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: flex-start;
+        }
+
+        .arrivals .arrivals_box .arrivals_card {
+            width: auto;
+            height: auto;
+            padding: 15px;
+            border: 2px solid #919191;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 0 5px #089da1;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-sizing: border-box; /* Include padding and border in element's total width and height */
+        }
+
+        .arrivals .arrivals_box .arrivals_card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 10px #089da1;
+        }
+
+        .arrivals_image {
+            width: 160px;
+            height: 160px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        .arrivals_image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .arrivals_tag p {
+            margin: 8px 0;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .social-links {
+            margin-top: 10px;
+        }
+
+        .social-links a {
+            margin: 0 5px;
+            text-decoration: none;
+            font-size: 20px;
+            color: #089da1;
+        }
+
+        .social-links a:hover {
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation Bar -->
+    <header>
+        <nav>
+            
+            <ul>
+                <li class="home"><a href="{% url 'admin_index' %}">Home</a></li>
+                <li><a href="{% url 'user_list' %}">Students</a></li>
+                <li class="courses"><a href="{% url 'course_list' %}">Courses</a></li>
+                <li class="tutors"><a href="{% url 'teacher_list' %}">Teachers</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content for User List -->
+    <h1>All Registered Students</h1>
+    <div class="arrivals">
+        <div class="arrivals_box">
+            {% for profile in profiles %}
+                {% if profile.user_type == 'student' %}
+                    <div class="arrivals_card">
+                        <div class="arrivals_image">
+                            <img src="{{ profile.profile_image.url }}" alt="Profile Image">
+                        </div>
+                        <div class="arrivals_tag">
+                            <p>User Type: {{ profile.user_type|title }}</p>
+                            <p>Username: {{ profile.user.username }}</p>
+                            <p>{{ profile.user.email }}</p>
+                            <p>Registered Courses:</p>
+                            <ul class="courses-list">
+                                {% for course in profile.registered_courses.all %}
+                                 <div>{{ course.title }}</div>   
+                                {% endfor %}
+                            </ul>                    
+                            </div>
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,277 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> <!-- Font Awesome -->
+    <style>
+        /* Add the CSS styles provided */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ccc;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .text-left {
+            text-align: left;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .link-container {
+            margin-top: 10px;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #089da1;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+        }
+
+        /* Form Container */
+        form {
+            max-width: 500px;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            position: relative; /* Position relative for icons */
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #089da1;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: lightblue;
+        }
+
+        .alert {
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+
+        .alert.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* Profile Image Container */
+        .profile-image-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border: 4px solid #089da1; /* Add border here */
+        }
+
+        .profile-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .camera-icon {
+            position: absolute;
+            bottom: 4%; /* Adjust as needed */
+            right: 45px; /* Adjust as needed */
+            background: white;
+            color: #089da1;
+            border-radius: 50%;
+            width: 20px; /* Reduced size */
+            height: 20px; /* Reduced size */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px; /* Adjusted icon size */
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .camera-icon:hover {
+            background-color: lightblue;
+        }
+
+        .edit-icon {
+            position: absolute;
+            right: 5px;
+            top: 70%;
+            transform: translateY(-50%);
+            background: #fff;
+            color: #089da1;
+            border-radius: 50%;
+            width: 30px; /* Adjust size */
+            height: 30px; /* Adjust size */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px; /* Adjusted icon size */
+            border: 2px solid #089da1;
+        }
+
+        .edit-icon:hover {
+            background-color: #089da1;
+            color: #fff;
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        .input-container input {
+            padding-right: 40px; /* Space for the edit icon */
+        }
+    </style>
+</head>
+<body>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <h2>Edit Profile</h2>
+
+        {% if messages %}
+            <div class="alert {% if message.tags == 'success' %}success{% elif message.tags == 'error' %}error{% endif %}">
+                {% for message in messages %}
+                    {{ message }}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="form-group">
+            <div class="profile-image-container">
+                {% if user.userprofile.profile_image %}
+                <img src="{{ user.userprofile.profile_image.url }}" id="profileImagePreview" alt="Profile Image"> <!-- Corrected ID -->
+                {% else %}
+                <img src="{% static 'path/to/default/image.jpg' %}" id="profileImagePreview" alt="Profile Image"> <!-- Corrected ID -->
+                {% endif %}
+            </div>
+            <label for="profile_image" class="camera-icon"><i class="fa-solid fa-camera"></i></label> <!-- Camera icon -->
+            <input type="file" id="profile_image" name="profile_image" style="display: none;">
+        </div>
+
+        <div class="form-group input-container">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" value="{{ user.username }}" placeholder="Enter new username" readonly>
+            <a href="#" class="edit-icon"><i class="fa-solid fa-edit"></i></a> <!-- Edit icon -->
+        </div>
+
+        <button type="submit">Save Changes</button>
+    </form>
+
+    <script>
+        // Event listener for the edit icon to make the username editable
+        document.querySelector('.edit-icon').addEventListener('click', function(event) {
+            event.preventDefault();
+            var usernameField = document.getElementById('username');
+            usernameField.removeAttribute('readonly');
+            usernameField.focus();
+        });
+    
+        // Event listener for the camera icon to trigger file input
+        document.querySelector('.camera-icon').addEventListener('click', function() {
+            document.getElementById('profile_image').click(); // Trigger the file input click
+        });
+    
+        // Function to handle file input change and update the profile image preview
+        function updateProfileImage() {
+            const fileInput = document.getElementById('profile_image');
+            const file = fileInput.files[0];
+    
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const previewContainer = document.querySelector('.profile-image-container img');
+                    previewContainer.src = e.target.result; // Update the image preview
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+    
+        // Event listener for file input change
+        document.getElementById('profile_image').addEventListener('change', updateProfileImage);
+    </script>
+    
+
+</body>
+</html>
